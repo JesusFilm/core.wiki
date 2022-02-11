@@ -1,3 +1,22 @@
+The Software Development Life Cycle Jesus Film uses is [Shape Up](https://basecamp.com/shapeup). As our SDLC we make several references to it in our documentation. If you have not already, it is encouraged to read through that before consuming the following material.
+
+# Branches
+
+When starting on a new feature, bug-fix, refactor you must create a new branch to commit your work to. Once you've completed the work and made several commits. You'll then need to raise a PR to merge that work back into the main branch.
+
+## Naming your branch
+
+Your branch should take the following format: YY-CY-FN-TYPE-SUMMARY where:
+* YY is the short-form year
+* CY is the cycle number with a leading zero if necessary
+* FN is your first and last initial
+* Type is the type of issue being addressed (see the label group types below)
+* Summary is a two to four word dash-separated summary of the issue being addressed
+
+For example 22-01-tn-fix-wrong-user-names.
+
+Periodically old branches not being worked on will be deleted. We use the YY-CY to determine if it should be removed.
+
 # Commit Messages
 
 Your commit messages must be structured according to [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
@@ -32,6 +51,8 @@ GitHub Labels are used for both Issues and Pull Requests (PR), therefore the lab
 
 The primary purpose of a pull request is to make sure that the overall code health of the Jesus Film Project's codebase is improving over time. All of the tools and processes of a pull request are designed to this end.
 
+Your code must pass all checks before it will be reviewed.
+
 We've adopted [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) put forward by Google. Please note that when Google refer to CL (changelist) we take it to mean PR (Pull Request). Two documents worthy of your time are:
 
 * [Reviewers: How to do a code review](https://google.github.io/eng-practices/review/reviewer/)
@@ -56,7 +77,7 @@ As a mono-repo, there are many projects contained in this repository. You must a
 
 ## Milestone
 
-The Software Development Lifecycle Jesus Film uses is [Shape Up](https://basecamp.com/shapeup). We make use of cycles and cooldowns and make references to these as milestones. You must add the related milestone tag to your PR. For Example `2022 - 02 Cycle` or `2022 - 02 Cooldown`.
+As per Shape Up we make use of cycles and cooldowns and make references to these as milestones. You must add the related milestone tag to your PR. For Example `2022 - 02 Cycle` or `2022 - 02 Cooldown`.
 
 ## Assignee
 
