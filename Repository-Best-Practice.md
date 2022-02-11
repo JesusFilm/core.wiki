@@ -47,11 +47,11 @@ Describe the type of issue or pull request.
 
 ![github-labels-type](https://user-images.githubusercontent.com/802117/153522139-28823bd8-7de2-4fca-bb60-40760867507b.png)
 
-# Pull Requests (changelist)
+# Pull Requests
 
-The primary purpose of code review is to make sure that the overall code health of the Jesus Film Project's codebase is improving over time. All of the tools and processes of code review are designed to this end.
+The primary purpose of a pull request is to make sure that the overall code health of the Jesus Film Project's codebase is improving over time. All of the tools and processes of a pull request are designed to this end.
 
-We've adopted [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) put forward by Google. Two documents worthy of your time are:
+We've adopted [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) put forward by Google. Please note that when Google refer to CL (changelist) we take it to mean PR (Pull Request). Two documents worthy of your time are:
 
 * [Reviewers: How to do a code review](https://google.github.io/eng-practices/review/reviewer/)
 * [Authors: getting through code review](https://google.github.io/eng-practices/review/developer/)
@@ -64,3 +64,36 @@ We've adopted [The Standard of Code Review](https://google.github.io/eng-practic
 Try to keep your name short, focused, and to the point. The clarity and utility to the reader should be the top concern.
 
 By tradition, the name of a PRis a complete sentence, written as though it were an order (an imperative sentence). For example, say "Delete the FizzBuzz RPC and replace it with the new system.” instead of "Deleting the FizzBuzz RPC and replacing it with the new system.”
+
+## Labelling
+
+It is important that you monitor your PR and apply the appropriate labels as described above.
+
+## Projects
+
+As a mono-repo, there are many projects contained in this repository. You must add the appropriate user-facing project tag that your PR is primarily affecting. There are some times however when your PR is more general in nature. For these PRs you can tag them with the core project.
+
+## Milestone
+
+The Software Development Lifecycle Jesus Film uses is [Shape Up](https://basecamp.com/shapeup). We make use of cycles and cooldowns and make references to these as milestones. You must add the related milestone tag to your PR. For Example `2022 - 02 Cycle` or `2022 - 02 Cooldown`.
+
+## Assignee
+
+You must tag the person responsible for merging this PR. Typically this is going to be the Author (if the author is a Senior Engineer) or a Senior Engineer in your cycle pitch team.
+
+## Code Review
+
+As a reviewer doing a code review, you should make sure that:
+
+* The code is well-designed.
+* The functionality is good for the users of the code.
+* Any UI changes are sensible and look good.
+* Any parallel programming is done safely.
+* The code isn’t more complex than it needs to be.
+* The developer isn’t implementing things they might need in the future but doesn’t know they need now.
+* Code has appropriate unit tests.
+* Tests are well-designed.
+* The developer used clear names for everything.
+* Comments are clear and useful, and mostly explain why instead of what.
+* Code is appropriately documented (generally in g3doc).
+* The code conforms to our style guides.
