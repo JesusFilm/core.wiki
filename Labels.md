@@ -13,8 +13,7 @@ GitHub Labels are used for both Issues and Pull Requests (PR), therefore the lab
   - priority = designate immediacy; now, 2day or soon
   - state = describe decision; approved, blocked, inactive or pending
   - type = describe type; bug, chore, discussion, docs, feature, fix, security, testing
-  - work = describe situation; chaotic, complex, complicated or obvious
-- The only labels without prefixes are; breaking, good first issue, greenkeeper, help and semantic-release
+- The only labels without prefixes are; breaking, good first issue, and help
 
 # Label Groups
 ## Standard
