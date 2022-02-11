@@ -1,6 +1,6 @@
 # Commit Messages
 
-Your commit messages should be structured according to [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+Your commit messages must be structured according to [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
 
 The Conventional Commits specification is a lightweight convention on top of commit messages. It provides an easy set of rules for creating an explicit commit history; which makes it easier to write automated tools on top of. This convention dovetails with SemVer, by describing the features, fixes, and breaking changes made in commit messages.
 
@@ -83,7 +83,7 @@ You must tag the person responsible for merging this PR. Typically this is going
 
 ## Code Review
 
-As a reviewer doing a code review, you should make sure that:
+As a reviewer doing a code review, you must make sure that:
 
 * The code is well-designed.
 * The functionality is good for the users of the code.
