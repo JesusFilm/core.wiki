@@ -6,14 +6,14 @@ When starting on a new feature, bug-fix, refactor you must create a new branch t
 
 ## Naming your branch
 
-Your branch should take the following format: YY-CY-FN-TYPE-SUMMARY where:
+Your branch should take the following format: YY-CY-FN-type-summary where:
 * YY is the short-form year
 * CY is the cycle number with a leading zero if necessary
 * FN is your first and last initial
 * Type is the type of issue being addressed (see the label group types below)
 * Summary is a two to four word dash-separated summary of the issue being addressed
 
-For example 22-01-tn-fix-wrong-user-names.
+For example 22-01-TN-fix-wrong-user-names.
 
 Periodically old branches not being worked on will be deleted. We use the YY-CY to determine if it should be removed.
 
