@@ -47,6 +47,19 @@ GitHub Labels are used for both Issues and Pull Requests (PR), therefore the lab
 | Standard labels that are commonly used in most repositories.                                                                   | Describes the relative effort to complete an issue or pull request.                                                          | Priority labels, but focused on describing the immediacy of attention required.                                                | Describe the type of issue or pull request.                                                                                |
 | ![github-labels-standard](https://user-images.githubusercontent.com/802117/153521860-eddd062a-ae72-4380-a9b7-c87488886099.png) | ![github-labels-effort](https://user-images.githubusercontent.com/802117/153522105-03219c4e-d9b1-4f65-b973-af0624a54e25.png) | ![github-labels-priority](https://user-images.githubusercontent.com/802117/153522109-5dde18d4-41af-4f43-80d4-be5ea62f5a89.png) | ![github-labels-type](https://user-images.githubusercontent.com/802117/153522139-28823bd8-7de2-4fca-bb60-40760867507b.png) |
 
+## Label Types
+
+Must be one of the following:
+
+bug: issue related to a problem with the platform
+chore: Changes that affect the build system, external dependencies, or CI configuration files and scripts
+discussion: issue designed to discuss a particular aspect of the platform
+docs: Documentation only changes
+feature: A new feature
+fix: A bug fix
+security: A security-related fix
+testing: Adding missing tests or correcting existing tests
+
 # Pull Requests
 
 The primary purpose of a pull request is to make sure that the overall code health of the Jesus Film Project's codebase is improving over time. All of the tools and processes of a pull request are designed to this end.
