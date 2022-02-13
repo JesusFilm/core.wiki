@@ -62,12 +62,13 @@ We've adopted [The Standard of Code Review](https://google.github.io/eng-practic
 
 ## Naming your PR
 
+* Primary type with colon should be at start of PR name.
 * Short summary of what is being done.
 * Complete sentence, written as though it was an order.
 
 Try to keep your name short, focused, and to the point. The clarity and utility to the reader should be the top concern.
 
-By tradition, the name of a PRis a complete sentence, written as though it were an order (an imperative sentence). For example, say "Delete the FizzBuzz RPC and replace it with the new system.” instead of "Deleting the FizzBuzz RPC and replacing it with the new system.”
+By tradition, the name of a PRis a complete sentence, written as though it were an order (an imperative sentence). For example, say "chore: Delete the FizzBuzz RPC and replace it with the new system.” instead of "Deleting the FizzBuzz RPC and replacing it with the new system.”
 
 ## Labelling
 
