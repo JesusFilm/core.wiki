@@ -51,14 +51,14 @@ GitHub Labels are used for both Issues and Pull Requests (PR), therefore the lab
 
 Must be one of the following:
 
-bug: issue related to a problem with the platform
-chore: Changes that affect the build system, external dependencies, or CI configuration files and scripts
-discussion: issue designed to discuss a particular aspect of the platform
-docs: Documentation only changes
-feature: A new feature
-fix: A bug fix
-security: A security-related fix
-testing: Adding missing tests or correcting existing tests
+- bug: issue related to a problem with the platform
+- chore: Changes that affect the build system, external dependencies, or CI configuration files and scripts
+- discussion: issue designed to discuss a particular aspect of the platform
+- docs: Documentation only changes
+- feature: A new feature
+- fix: A bug fix
+- security: A security-related fix
+- testing: Adding missing tests or correcting existing tests
 
 # Pull Requests
 
