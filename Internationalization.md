@@ -12,7 +12,7 @@ In order to understand how this repository implements i18n, it is important to u
 1. add i18next-parser.config.js to project root.
 
 ```JS
-const i18nextParserConfigBase = require('../../i18next-parser.config.base')
+const i18nextParserConfigBase = require('../../i18next-parser.config.base') // this file is located in the workspace root
 
 module.exports = {
   ...i18nextParserConfigBase,
@@ -45,6 +45,8 @@ function Component() {
   return <div>{t('hello world')}</div>
 }
 ```
+
+5. run nx command `extract-translations` for the project you are working on. This should pull all of the strings requiring translations into a namespaced file for example `locales/en/libs-journeys-ui.json` ready for translation. This needs to be committed and kept up to date. This is tested in CI so will fail if not correctly updated.
 
 # Next.js configuration
 
@@ -100,6 +102,7 @@ function CustomApp({ Component, pageProps }) {
 }
 
 export default appWithTranslation(JourneysApp, i18nConfig)
+```
 
 5. add async function on your page-level components, via either [getStaticProps](https://nextjs.org/docs/basic-features/data-fetching#getstaticprops-static-generation) or [getServerSideProps](https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering) (depending on your use case)
 
@@ -115,3 +118,7 @@ export async function getStaticProps({ locale }) {
   };
 }
 ```
+
+# Crowdin
+
+Once your files have been committed and your PR merged to main a Crowdin GitHub Action will run to upload any changes to `locales/en`. It will also propose a PR with newly minted translations automatically. New translation requests should be sent to the Jesus Film Project Translation Manager so that these strings can be localized.
