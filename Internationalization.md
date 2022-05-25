@@ -1,0 +1,117 @@
+# Background
+
+We make use of [react-i18next](https://react.i18next.com/), a powerful internationalization framework for React / React Native which is based on [i18next](http://i18next.com/). In certain projects we also use:
+
+* [next-i18next](https://github.com/isaachinman/next-i18next)
+* [i18next-parser](https://github.com/i18next/i18next-parser)
+
+In order to understand how this repository implements i18n, it is important to understand how these libraries work. The remainder of this document assumes a working knowledge of these libraries.
+
+# Adding i18n to your project
+
+1. add i18next-parser.config.js to project root.
+
+```JS
+const i18nextParserConfigBase = require('../../i18next-parser.config.base')
+
+module.exports = {
+  ...i18nextParserConfigBase,
+  input: ['src/**/*.{js,jsx,ts,tsx}']
+}
+```
+
+2. add extract-translations command to project.json
+
+```JSON
+    "extract-translations": {
+      "executor": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "npx i18next --config PROJECT_PATH/i18next-parser.config.js"
+          }
+        ]
+      }
+    }
+```
+
+4. update your components to make use of useTranslation hooks, appWithTranslation HOCs, Trans components etc in order to indicate to the parser that there is a string available for translation.
+
+**It is very important that you include a namespace**. This namespace should be a dashed version of your project path. For example `apps/journeys` would become `apps-journeys` or `libs/journeys/ui` would become `libs-journeys-ui`.
+
+```JSX
+function Component() {
+  const { t } = useTranslation('libs-journeys-ui') // must include namespace
+  return <div>{t('hello world')}</div>
+}
+```
+
+# Next.js configuration
+
+1. update input in i18next-parser.config.js located in the project root
+
+```JS
+const i18nextParserConfigBase = require('../../i18next-parser.config.base')
+
+module.exports = {
+  ...i18nextParserConfigBase,
+  input: ['src/**/*.{js,jsx,ts,tsx}', 'pages/**/*.{js,jsx,ts,tsx}']
+}
+```
+
+2. add next-i18next.config.js to the project root
+
+```JS
+const path = require('path')
+
+/**
+ * @type {import('next-i18next').UserConfig}
+ **/
+const i18nConfig = {
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+    localePath: path.resolve('./locales')
+  }
+}
+
+module.exports = i18nConfig
+```
+
+3. update next.config.js
+
+```JS
+const { i18n } = require('./next-i18next.config')
+
+const nextConfig = {
+  i18n,
+  ...
+}
+```
+
+4. update pages/_app.tsx to use appWithTranslation HOC
+
+```JS
+import i18nConfig from '../next-i18next.config'
+
+// your _app component
+function CustomApp({ Component, pageProps }) {
+  return <Component {...pageProps} />
+}
+
+export default appWithTranslation(JourneysApp, i18nConfig)
+
+5. add async function on your page-level components, via either [getStaticProps](https://nextjs.org/docs/basic-features/data-fetching#getstaticprops-static-generation) or [getServerSideProps](https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering) (depending on your use case)
+
+```JS
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export async function getStaticProps({ locale }) {
+  return {
+    props: {
+      ...(await serverSideTranslations(locale, ['apps-journeys', 'libs-journeys-ui'])), // namespaces your components make use of
+      ...
+    },
+  };
+}
+```
