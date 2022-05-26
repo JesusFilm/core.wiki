@@ -102,6 +102,7 @@ const nextConfig = {
 4. update pages/_app.tsx to use appWithTranslation HOC
 
 ```JS
+import { appWithTranslation } from 'next-i18next'
 import i18nConfig from '../next-i18next.config'
 
 // your _app component
