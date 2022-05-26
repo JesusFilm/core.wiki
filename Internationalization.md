@@ -116,13 +116,17 @@ export default appWithTranslation(JourneysApp, i18nConfig)
 5. add async function on your page-level components, via either [getStaticProps](https://nextjs.org/docs/basic-features/data-fetching#getstaticprops-static-generation) or [getServerSideProps](https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering) (depending on your use case)
 
 ```JS
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import i18nConfig from '../next-i18next.config' // project root
 
 export async function getStaticProps({ locale }) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ['apps-journeys', 'libs-journeys-ui'])), // namespaces your components make use of
-      ...
+      ...(await serverSideTranslations(
+        context.locale ?? 'en',
+        ['apps-watch'], // namespaces your components make use of
+        i18nConfig
+      ))
     },
   };
 }
