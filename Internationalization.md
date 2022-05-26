@@ -82,7 +82,6 @@ const i18nConfig = {
     defaultLocale: 'en',
     locales: ['en'],
     localePath: path.resolve('./libs/locales')
-
   }
 }
 
