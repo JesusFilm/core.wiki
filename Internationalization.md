@@ -20,9 +20,13 @@ module.exports = {
 }
 ```
 
-2. add extract-translations command to project.json
+2. add extract-translations and implicit dependencies command to project.json
 
 ```JSON
+{
+  ...
+  "implicitDependencies": ["locales"],
+  "targets": {
     "extract-translations": {
       "executor": "@nrwl/workspace:run-commands",
       "options": {
@@ -33,6 +37,10 @@ module.exports = {
         ]
       }
     }
+    ...
+  
+  }
+}
 ```
 
 4. update your components to make use of useTranslation hooks, appWithTranslation HOCs, Trans components etc in order to indicate to the parser that there is a string available for translation.
