@@ -20,7 +20,7 @@ module.exports = {
 }
 ```
 
-2. add extract-translations and implicit dependencies command to project.json
+2. add extract-translations command to targets object and implicitDependencies to base object in project.json. You must replace PROJECT_PATH with your project path e.g. `apps/journeys`.
 
 ```JSON
 {
@@ -43,18 +43,20 @@ module.exports = {
 }
 ```
 
-4. update your components to make use of useTranslation hooks, appWithTranslation HOCs, Trans components etc in order to indicate to the parser that there is a string available for translation.
+3. update your components to make use of useTranslation hooks, appWithTranslation HOCs, Trans components etc in order to indicate to the parser that there is a string available for translation.
 
 **It is very important that you include a namespace**. This namespace should be a dashed version of your project path. For example `apps/journeys` would become `apps-journeys` or `libs/journeys/ui` would become `libs-journeys-ui`.
 
 ```JSX
+import { useTranslation } from 'react-i18next'
+
 function Component() {
   const { t } = useTranslation('libs-journeys-ui') // must include namespace
   return <div>{t('hello world')}</div>
 }
 ```
 
-5. run nx command `extract-translations` for the project you are working on. This should pull all of the strings requiring translations into a namespaced file for example `locales/en/libs-journeys-ui.json` ready for translation. This needs to be committed and kept up to date. This is tested in CI so will fail if not correctly updated.
+4. run nx command `extract-translations` for the project you are working on. This should pull all of the strings requiring translations into a namespaced file for example `locales/en/libs-journeys-ui.json` ready for translation. This needs to be committed and kept up to date. This is tested in CI so will fail if not correctly updated.
 
 # Next.js configuration
 
